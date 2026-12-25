@@ -1,4 +1,5 @@
 # Plugin Browser for LUNA
+
 Plugin Browser is a faster way to work with plugins in LUNA. Organize them into your own categories, keep favorites and recent plugins close, search by name, and drag one or several plugins onto one or many tracks.
 
 ![Plugin Browser](screenshot.png)
@@ -14,9 +15,7 @@ Plugin Browser is a faster way to work with plugins in LUNA. Organize them into 
 ## Requirements and installation
 LUNA 3.1.2 or later. Developed and used on macOS; not yet tested on Windows.
 
-1. Download `plugin-browser.lunaaddon` and open it.
-2. Open a session in LUNA.
-3. Choose **Add Ons → Windows → Plugin Browser**.
+Open the downloaded .lunaaddon file, open a session in LUNA, then choose **Add Ons → Windows → Plugin Browser**.
 
 To remove it, open **Settings → Add Ons**.
 
