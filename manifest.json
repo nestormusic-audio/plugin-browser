@@ -1,0 +1,21 @@
+{
+    "package_name": "Plugin Browser",
+    "id": "com.nestormusic.plugin_browser",
+    "title": "Plugin Browser",
+    "description": "Organize your plugins into your own categories and drag them onto one or many tracks. Favorites, recent plugins, manufacturer lists, name search, multi-selection and VST/AU filters.",
+    "version": "1.0.0",
+    "sdk_version": "3.1.4",
+    "min_luna_version": "3.1.2",
+    "html": "index.html",
+    "target": "window",
+    "categories": [
+        "Workflow"
+    ],
+    "floating": true,
+    "show_with_session": true,
+    "unload_on_close": true,
+    "width": 880,
+    "height": 520,
+    "icon": "icon.png",
+    "screenshot": "screenshot.png"
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>Plugin Browser</title>
+<style>
+:root{color-scheme:dark;--bg:#2b2c2f;--side:#232427;--line:#414348;--text:#e6e6e8;--dim:#95979e;--sel:#2f6fd6}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:13px -apple-system,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
+header,footer{padding:8px 10px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+footer{border:0;border-top:1px solid var(--line);color:var(--dim)}
+input{font:inherit;color:inherit;background:#18191b;border:1px solid var(--line);border-radius:5px;padding:5px 8px;min-width:0}
+header input{flex:1}
+main{flex:1;display:flex;min-height:0}
+#side{width:230px;overflow:auto;background:var(--side);padding-bottom:8px}
+#list{flex:1;overflow:auto;padding:4px 0}
+h2{font-size:11px;color:var(--dim);margin:12px 10px 4px}
+button{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:3px 10px;cursor:default}
+button:hover,button:focus-visible,button.on{background:var(--sel);outline:0}
+button small{color:var(--dim)}button:hover small,button.on small{color:#fff}
+.fmt{width:auto;border:1px solid var(--line);border-radius:5px;padding:4px 10px}.fmt.on{border-color:var(--sel)}
+.head{display:flex;margin:10px 0 2px}.head button{color:var(--dim);font-size:11px;font-weight:700;justify-content:flex-start;gap:6px}
+.head button.add{font-size:18px;line-height:1}.head button:hover{color:#fff}
+.fold::before{content:'▸';font-size:18px;line-height:16px;width:14px;color:var(--text)}.fold.open::before{content:'▾'}.fold{align-items:center}
+.fold small{display:none}
+#side button small{flex:none;min-width:28px;text-align:center}
+.head button.add{width:28px;padding:0;margin:0 10px 0 auto;justify-content:center}
+.cat{touch-action:none}.cat.drop{box-shadow:inset 0 2px var(--sel)}
+#tracks{width:170px;overflow:auto;background:var(--side);border-left:1px solid var(--line)}#tracks.shut{width:34px}
+#tracks button{justify-content:flex-start;padding-top:5px;padding-bottom:5px}#tracks.shut button:not(.fold){display:none}#tracks.shut .fold span{display:none}
+#tracks button.off{opacity:.3}#tracks button.drop{background:var(--sel)}
+#list button{touch-action:none}
+#ghost{position:fixed;pointer-events:none;background:var(--sel);border-radius:5px;padding:3px 10px;z-index:9}
+#pop hr{border:0;border-top:1px solid #85888f;margin:5px 0}
+#pop small{color:#5b9dff;font-size:15px;font-weight:700}#pop button:hover small{color:#fff}
+#pop{position:fixed;display:none;min-width:200px;max-height:70vh;overflow:auto;background:#35363a;border:1px solid var(--line);border-radius:7px;padding:4px 0;box-shadow:0 8px 24px #0008}
+#pop input{margin:4px 8px;width:calc(100% - 16px)}
+.head button.fold,#tracks button.fold{color:#5b9dff;font-size:14px;font-weight:700}
+.head button.fold:hover,#tracks button.fold:hover{color:#fff}
+.fold::before,.fold.open::before{font-size:23px;line-height:18px;width:18px;color:inherit}
+.head button.add,.head button.add:hover{color:#5b9dff}.head button.add:hover{color:#fff}
+#side.dragging .mf{display:none}
+footer{min-height:34px;white-space:nowrap;overflow:hidden}
+#veil{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:20}
+#veil>div{background:#35363a;border:1px solid #85888f;border-radius:8px;padding:14px;max-width:380px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#veil p{width:100%;margin:0 0 6px}#veil button{width:auto;border:1px solid var(--line);border-radius:5px;padding:5px 14px}
+</style>
+</head>
+<body>
+<header><strong id="target">No track</strong><input id="search" placeholder="Search, Enter inserts the first match"><button class="fmt" data-f="VST">VST</button><button class="fmt" data-f="AU">AU</button></header>
+<main><nav id="side"></nav><div id="list"></div><aside id="tracks"></aside></main>
+<footer id="status">Connecting to LUNA…</footer>
+<div id="pop"></div>
+<script src="vendor/luna.global.js"></script><script src="logic.js"></script><script src="main.js"></script>
+</body>
+</html>
