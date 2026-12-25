@@ -1,6 +1,5 @@
 # Plugin Browser for LUNA
-
-**Find a plugin, drag it onto a track, keep mixing.** Organize your plugins into your own categories instead of scrolling through long menus. Inspired by the way Logic Pro users browse plugins.
+Plugin Browser is a faster way to work with plugins in LUNA. Organize them into your own categories, keep favorites and recent plugins close, search by name, and drag one or several plugins onto one or many tracks.
 
 ![Plugin Browser](screenshot.png)
 
